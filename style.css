@@ -1,0 +1,269 @@
+/* Sprint 1 - Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* Page shell: column flexbox */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* full screen height */
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Header pinned top */
+header {
+    padding: 10px 20px;
+}
+
+/* Header nav layout */
+header nav ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    list-style: none;
+    gap: 15px;
+}
+
+/* Main grows to center itself */
+main {
+    flex: 1; /* take remaining space */
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    justify-content: center; /* vertical centering */
+    text-align: center;
+    gap: 20px; /* spacing between logo, form, language */
+}
+
+/* Search form layout */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* input and buttons */
+}
+
+/* Footer pinned bottom  */
+footer {
+    margin-top: auto;
+    border-top: 1px solid #ccc; /* temp line */
+    padding: 10px 20px;
+}
+
+/* Footer layout */
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.footer-links a {
+    margin-right: 15px;
+}
+.footer-links .right-links a:last-child {
+    margin-right: 0;
+}
+
+/* Sprint 3 - Search input + button interactions */
+
+/*  Style the input box */
+form input[type="text"] {
+    width: 500px;
+    max-width: 90%;
+    height: 44px;
+    border: 1px solid #dfe1e5;
+    border-radius: 24px;
+    padding: 0 50px 0 40px; /* space for icons later */
+    font-size: 16px;
+    outline: none;
+    transition: all 0.2 ease;
+}
+
+/* Hover & focus states */
+form input[type="text"]:hover {
+    box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    border-color: #4285f4;
+}
+
+/* Buttons layout */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.actions button {
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid #f8f9fa;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hover + focus styles */
+.actions button:hover {
+    border: 1px solid #dadce0;
+    background-color: #f8f9fa;
+    box-shadow: 0 1px solid rgba(0,0,0,0.1);
+}
+
+.actions button:hover {
+    border: 1px solid #dadce0;
+    background-color: #f8f9fa;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+.actions button:focus {
+    outline: none;
+    border: 1px solid #4285f4;
+}
+
+.logo img {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo img {
+    height: 92px;
+    width: 272px;
+}
+
+/* ----- Search box + icons ----- */
+.search-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Keep the form centered and stacked */
+.search-box form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Input wrapper lets us absolutely position the icons */
+.input-wrap {
+  position: relative;
+  width: min(560px, 90%); /* responsive: max 560px or 90% of viewport */
+}
+
+/* The text input */
+.input-wrap input[type="text"] {
+  width: 100%;
+  height: 44px;
+  padding: 10px 44px;    /* vertical padding + horizontal space for icons */
+  border-radius: 24px;
+  border: 1px solid #dfe1e5;
+  font-size: 16px;
+  outline: none;
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+  background-color: #fff;
+}
+
+/* Hover & focus for input (gives soft elevation like Google) */
+.input-wrap input[type="text"]:hover {
+  box-shadow: 0 1px 6px rgba(32,33,36,0.12);
+}
+.input-wrap input[type="text"]:focus {
+  box-shadow: 0 1px 6px rgba(32,33,36,0.18);
+  border-color: transparent;
+}
+
+/* Icons style (shared) */
+.icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  fill: #5f6368;       /* neutral gray like Google */
+  pointer-events: none; /* clicking icon focuses input instead */
+}
+
+/* left search icon */
+.search-icon {
+  left: 12px;
+}
+
+/* right mic icon: allow pointer in future if you want to make it clickable */
+.mic-icon {
+  right: 12px;
+  pointer-events: auto; /* set to auto so you can later add click handlers */
+  cursor: pointer;
+}
+
+/* Buttons row */
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Button base */
+.actions button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 4px;
+  border: 1px solid #f8f9fa;
+  background-color: #f8f9fa;
+  font-size: 14px;
+  cursor: pointer;
+  transition: box-shadow 120ms ease, transform 60ms ease;
+}
+
+/* Hover and focus feedback */
+.actions button:hover {
+  border: 1px solid #dadce0;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+}
+.actions button:active {
+  transform: translateY(1px);
+}
+.actions button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(66,133,244,0.18); /* gentle blue focus ring */
+}
+
+/* Small screens: shrink input and keep spacing */
+@media (max-width: 420px) {
+  .input-wrap {
+    width: 94%;
+  }
+  .input-wrap input[type="text"] {
+    height: 42px;
+    padding: 8px 40px;
+  }
+  .actions button {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
