@@ -1,4 +1,4 @@
-/* Sprint 1 - Basic reset */
+/* Sprint 1 - Normal Basic reset */
 * {
     margin: 0;
     padding: 0;
@@ -14,7 +14,7 @@ html, body {
     height: 100%;
 }
 
-/* Page shell: column flexbox */
+/* Main page, I used flexbox, (column) */
 body {
     display: flex;
     flex-direction: column;
@@ -23,12 +23,12 @@ body {
     font-size: 14px;
 }
 
-/* Header pinned top */
+/* Header pinned top,, serving as my navigation bar */
 header {
     padding: 10px 20px;
 }
 
-/* Header nav layout */
+/* Header navigation layout, I used unordered list, list style type none so no bullet shows */
 header nav ul {
     display: flex;
     justify-content: flex-end;
@@ -45,7 +45,7 @@ main {
     align-items: center;
     justify-content: center; /* vertical centering */
     text-align: center;
-    gap: 20px; /* spacing between logo, form, language */
+    gap: 20px; /* spacing between my logo, the form and the language */
 }
 
 /* Search form layout */
@@ -53,13 +53,13 @@ form {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px; /* input and buttons */
+    gap: 20px; /* I added a little space between input and both buttons */
 }
 
 /* Footer pinned bottom  */
 footer {
-    margin-top: auto;
-    border-top: 1px solid #ccc; /* temp line */
+    margin-top: auto; /* let the display browser calculate the top margin */
+    border-top: 1px solid #ccc; /* temp line, divides my main with footer proper*/
     padding: 10px 20px;
 }
 
@@ -77,22 +77,22 @@ footer {
     margin-right: 0;
 }
 
-/* Sprint 3 - Search input + button interactions */
+/* Review 3 - Search input and button interactions */
 
-/*  Style the input box */
+/*  Style my input box */
 form input[type="text"] {
     width: 500px;
     max-width: 90%;
     height: 44px;
     border: 1px solid #dfe1e5;
     border-radius: 24px;
-    padding: 0 50px 0 40px; /* space for icons later */
+    padding: 0 50px 0 40px; /* space for my icons later (search and mic) */
     font-size: 16px;
     outline: none;
     transition: all 0.2 ease;
 }
 
-/* Hover & focus states */
+/* Hover & focus, so when user mouses, it changes slightly like real google */
 form input[type="text"]:hover {
     box-shadow: 0 1px 6px rgba(32,33,36,0.28);
     border-color: #4285f4;
@@ -104,6 +104,7 @@ form input[type="text"]:hover {
     gap: 10px;
 }
 
+/* Design google search and i'm lucky buttons, transitions and everything */
 .actions button {
     height: 36px;
     padding: 0 16px;
@@ -115,7 +116,7 @@ form input[type="text"]:hover {
     transition: all 0.2s ease;
 }
 
-/* Hover + focus styles */
+/* Hover and focus styling on the buttons */
 .actions button:hover {
     border: 1px solid #dadce0;
     background-color: #f8f9fa;
@@ -142,7 +143,7 @@ form input[type="text"]:hover {
     width: 272px;
 }
 
-/* ----- Search box + icons ----- */
+/* Search box and icons inside */
 .search-box {
   display: flex;
   flex-direction: column;
@@ -150,7 +151,7 @@ form input[type="text"]:hover {
   gap: 12px;
 }
 
-/* Keep the form centered and stacked */
+/* make sure my form centered and stacked */
 .search-box form {
   display: flex;
   flex-direction: column;
@@ -159,17 +160,17 @@ form input[type="text"]:hover {
   width: 100%;
 }
 
-/* Input wrapper lets us absolutely position the icons */
+/* Input wrapper to enable me position the icons */
 .input-wrap {
   position: relative;
-  width: min(560px, 90%); /* responsive: max 560px or 90% of viewport */
+  width: min(560px, 90%); /* responsive: max 560px or 90% of viewport, this is for mobile version */
 }
 
 /* The text input */
 .input-wrap input[type="text"] {
   width: 100%;
   height: 44px;
-  padding: 10px 44px;    /* vertical padding + horizontal space for icons */
+  padding: 10px 44px;    /* vertical padding and horizontal space for icons */
   border-radius: 24px;
   border: 1px solid #dfe1e5;
   font-size: 16px;
@@ -187,7 +188,7 @@ form input[type="text"]:hover {
   border-color: transparent;
 }
 
-/* Icons style (shared) */
+/* Icons styling, position absolute, It will always be there */
 .icon {
   position: absolute;
   top: 50%;
@@ -195,22 +196,23 @@ form input[type="text"]:hover {
   width: 20px;
   height: 20px;
   fill: #5f6368;       /* neutral gray like Google */
-  pointer-events: none; /* clicking icon focuses input instead */
+  pointer-events: none; /* clicking icon focuses input instead, will develop this later */
 }
 
 /* left search icon */
 .search-icon {
   left: 12px;
-}
-
-/* right mic icon: allow pointer in future if you want to make it clickable */
-.mic-icon {
-  right: 12px;
-  pointer-events: auto; /* set to auto so you can later add click handlers */
   cursor: pointer;
 }
 
-/* Buttons row */
+/* right mic icon styling */
+.mic-icon {
+  right: 12px;
+  pointer-events: none; 
+  cursor: pointer;
+}
+
+/* Buttons, made row */
 .actions {
   display: flex;
   gap: 10px;
@@ -229,13 +231,13 @@ form input[type="text"]:hover {
   transition: box-shadow 120ms ease, transform 60ms ease;
 }
 
-/* Hover and focus feedback */
+/* Hover and focus extra styling */
 .actions button:hover {
   border: 1px solid #dadce0;
   box-shadow: 0 1px 1px rgba(0,0,0,0.06);
 }
 .actions button:active {
-  transform: translateY(1px);
+  transform: translateY(1px); /* move the element along y-axis when active */
 }
 .actions button:focus {
   outline: none;
@@ -243,6 +245,7 @@ form input[type="text"]:hover {
 }
 
 /* Small screens: shrink input and keep spacing */
+/* This is my mobile responsiveness for other devices */
 @media (max-width: 420px) {
   .input-wrap {
     width: 94%;
